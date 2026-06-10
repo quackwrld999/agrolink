@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrolink - Fresh Food Delivered</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="bg-glow glow-one"></div>
+  <div class="bg-glow glow-two"></div>
+  <div class="bg-glow glow-three"></div>
+
+  <header>
+    <div class="logo-img" onclick="goHome()">
+      <img src="images/agrolink-logo.png" alt="Agrolink Logo">
+    </div>
+
+    <nav>
+      <a href="index.html#home">Home</a>
+      <a href="index.html#categories">Categories</a>
+      <a href="index.html#recommended">Recommended</a>
+      <a href="index.html#best-selling">Best Selling</a>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#combos">Combos</a>
+      <a href="index.html#preorder">Pre-Order</a>
+      <a href="index.html#cart">Cart</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="nav-btn" onclick="goToCart()">View Cart</button>
+      <button class="signin-nav-btn" onclick="openSignInModal()" id="signinBtn">Sign In</button>
+      <button class="signin-nav-btn user-btn" onclick="logoutUser()" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main id="homePage">
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="badge">🌿 Fresh From Farm To Doorstep</div>
+
+        <h1>
+          Premium Fresh Food
+          <span>Delivered With Care</span>
+        </h1>
+
+        <p id="typingText" class="typing"></p>
+
+        <div class="buttons">
+          <button class="btn btn-main" onclick="scrollToSection('products')">Explore Products</button>
+          <button class="btn btn-outline" onclick="scrollToSection('preorder')">Pre-Order Now</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <h3 id="ordersCount">0</h3>
+            <p>Orders Delivered</p>
+          </div>
+
+          <div class="stat">
+            <h3 id="productsCount">0</h3>
+            <p>Fresh Products</p>
+          </div>
+
+          <div class="stat">
+            <h3 id="qualityCount">0</h3>
+            <p>Quality Check</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-animation">
+        <div class="farm-home-animation">
+
+          <div class="farm-side">
+            <div class="place-icon">🌾</div>
+            <h3>Farm</h3>
+          </div>
+
+          <div class="delivery-road">
+            <div class="road-line"></div>
+            <div class="moving-truck">🚚</div>
+          </div>
+
+          <div class="home-side">
+            <div class="place-icon">🏠</div>
+            <h3>Home</h3>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="reveal">
+      <h2 class="section-title">Shop By <span>Categories</span></h2>
+      <p class="section-subtitle">Choose your preferred fresh product category</p>
+
+      <div class="category-grid">
+        <div class="category-card" onclick="filterProducts('meat')">
+          <span>🥩</span>
+          <h3>Meat</h3>
+          <p>Fresh beef cuts and premium meat items.</p>
+        </div>
+
+        <div class="category-card" onclick="filterProducts('milk')">
+          <span>🥛</span>
+          <h3>Milk</h3>
+          <p>Pure fat milk from trusted sources.</p>
+        </div>
+
+        <div class="category-card" onclick="filterProducts('eggs')">
+          <span>🥚</span>
+          <h3>Eggs</h3>
+          <p>Fresh eggs and Vitamin-E enriched eggs.</p>
+        </div>
+
+        <div class="category-card" onclick="filterProducts('chicken')">
+          <span>🐔</span>
+          <h3>Chicken</h3>
+          <p>Fresh Sonali Murgi for family meals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recommended" class="soft-section reveal">
+      <h2 class="section-title">Our <span>Recommendations</span></h2>
+      <p class="section-subtitle">Selected fresh products for daily family needs</p>
+      <div class="products" id="recommendedProducts"></div>
+    </section>
+
+    <section id="best-selling" class="reveal">
+      <h2 class="section-title">Highest <span>Selling Products</span></h2>
+      <p class="section-subtitle">Most popular products ordered by Agrolink customers</p>
+      <div class="products" id="bestSellingProducts"></div>
+    </section>
+
+    <section id="products" class="soft-section reveal">
+      <h2 class="section-title">All Fresh <span>Products</span></h2>
+      <p class="section-subtitle">Premium quality meat, milk, eggs and chicken from Agrolink</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products, categories, beef, milk, eggs..." oninput="searchProducts()">
+        <button class="btn btn-main" onclick="resetProducts()">Show All</button>
+      </div>
+
+      <div class="products" id="allProducts"></div>
+    </section>
+
+    <section class="order-section reveal" id="order">
+      <h2 class="section-title">Quick <span>Order</span></h2>
+      <p class="section-subtitle">Select product and send your order directly to Agrolink</p>
+
+      <div class="order-box">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Your Name">
+          <input type="text" id="phone" placeholder="Phone Number">
+        </div>
+
+        <input type="text" id="address" placeholder="Delivery Address">
+
+        <div class="form-row">
+          <select id="productName" onchange="calculatePrice()">
+            <option value="">Select Product</option>
+            <option value="840">Beef Bone-In - 840 BDT/kg</option>
+            <option value="1050">Boneless Beef - 1050 BDT/kg</option>
+            <option value="1400">Lean Meat - 1400 BDT/kg</option>
+            <option value="920">Tehari Cut - 920 BDT/kg</option>
+            <option value="125">Pure Fat Milk - 125 BDT/Ltr</option>
+            <option value="12">Eggs - 12 BDT/pcs</option>
+            <option value="13.5">Vitamin-E Eggs - 13.5 BDT/pcs</option>
+            <option value="490">Sonali Murgi - 490 BDT/kg</option>
+          </select>
+
+          <input type="number" id="quantity" placeholder="Quantity" oninput="calculatePrice()">
+        </div>
+
+        <textarea id="details" placeholder="Extra note, example: delivery time, product cut type, etc."></textarea>
+
+        <div class="price-result" id="priceResult">Estimated Product Cost: 0 BDT</div>
+
+        <button class="btn btn-main full-btn" onclick="submitOrder()">Confirm Order</button>
+        <button class="btn whatsapp-btn full-btn" onclick="sendToWhatsApp()">Order on WhatsApp</button>
+      </div>
+    </section>
+
+    <section class="combo-section reveal" id="combos">
+      <h2 class="section-title">Combo <span>Packages</span></h2>
+      <p class="section-subtitle">Fresh family-friendly combo packages from Agrolink</p>
+
+      <div class="combo-grid">
+        <div class="combo-card">
+          <h3>Family Fresh Combo</h3>
+          <p>Beef Bone-In + Eggs + Pure Fat Milk</p>
+          <strong>Custom Price</strong>
+          <button class="cart-btn" onclick="addToCart('Family Fresh Combo', 0)">Add To Cart</button>
+        </div>
+
+        <div class="combo-card">
+          <h3>Protein Combo</h3>
+          <p>Lean Meat + Vitamin-E Eggs + Sonali Murgi</p>
+          <strong>Custom Price</strong>
+          <button class="cart-btn" onclick="addToCart('Protein Combo', 0)">Add To Cart</button>
+        </div>
+
+        <div class="combo-card">
+          <h3>Daily Essentials</h3>
+          <p>Milk + Eggs + Tehari Cut</p>
+          <strong>Custom Price</strong>
+          <button class="cart-btn" onclick="addToCart('Daily Essentials', 0)">Add To Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="preorder-section reveal" id="preorder">
+      <h2 class="section-title">Pre-Order <span>Fresh Products</span></h2>
+      <p class="section-subtitle">Pre-order special cuts, combo packages, or bulk products from Agrolink</p>
+
+      <div class="preorder-box">
+        <div class="form-row">
+          <input type="text" id="preName" placeholder="Your Name">
+          <input type="text" id="prePhone" placeholder="Phone Number">
+        </div>
+
+        <select id="preProduct">
+          <option value="">Select Pre-Order Product</option>
+          <option>Lean Meat</option>
+          <option>Tehari Cut</option>
+          <option>Sonali Murgi</option>
+          <option>Combo Package</option>
+          <option>Bulk Milk Order</option>
+        </select>
+
+        <input type="date" id="preDate">
+        <textarea id="preNote" placeholder="Write your pre-order details"></textarea>
+
+        <button class="btn btn-main full-btn" onclick="submitPreOrder()">Submit Pre-Order</button>
+      </div>
+    </section>
+
+    <section class="checkout-section reveal" id="cart">
+      <h2 class="section-title">Cart & <span>Checkout</span></h2>
+      <p class="section-subtitle">Pay only the delivery charge in advance and submit your TRX ID.</p>
+
+      <div class="checkout-box">
+        <div class="cart-summary">
+          <h3>Your Cart</h3>
+          <div id="cartItems">No product added yet.</div>
+          <div class="cart-total" id="cartTotal">Total: 0 BDT</div>
+        </div>
+
+        <div class="payment-note">
+          <h3>Payment Instruction</h3>
+          <p>Please pay only the delivery charge in advance. Product payment can be completed after confirmation.</p>
+
+          <input type="text" id="trxId" placeholder="Input your TRX ID">
+
+          <button class="btn btn-main full-btn" onclick="confirmCheckout()">Submit Checkout</button>
+
+          <div class="confirmation-note">
+            Customer will get a confirmation mail in 5–6 hours.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section reveal">
+      <h2 class="section-title">Contact <span>Agrolink</span></h2>
+      <p class="section-subtitle">Compose your message directly from this section</p>
+
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Corporate Office</h3>
+          <p>
+            ARMA Complex, House # 1/B, Road # NS-1 Main Road,
+            Block-A, Banasree, Dhaka 1219, Bangladesh
+          </p>
+
+          <div class="contact-item">
+            <span>📧</span>
+            <p>agrolink.ccip@gmail.com</p>
+          </div>
+
+          <div class="contact-item">
+            <span>💬</span>
+            <p>+880 1768-671171</p>
+          </div>
+
+          <div class="contact-item">
+            <span>🌿</span>
+            <p>Fresh food delivery support</p>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Compose Message</h3>
+
+          <input type="text" id="contactName" placeholder="Your Name">
+          <input type="email" id="contactEmail" placeholder="Your Email">
+          <input type="text" id="contactSubject" placeholder="Subject">
+          <textarea id="contactMessage" placeholder="Write your message"></textarea>
+
+          <button class="btn btn-main full-btn" onclick="composeEmail()">Compose Email</button>
+          <button class="btn whatsapp-btn full-btn" onclick="composeWhatsApp()">Send Through WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <main id="productPage" class="product-page-hidden">
+    <section class="product-details-page">
+      <div class="product-details-container">
+        <div class="product-details-image">
+          <img id="detailImage" src="" alt="Product Image">
+        </div>
+
+        <div class="product-details-content">
+          <div class="badge">🌿 Agrolink Fresh Product</div>
+
+          <h1 id="detailName">Product Name</h1>
+          <p id="detailDescription">Product description will appear here.</p>
+          <h2 id="detailPrice">0 BDT</h2>
+
+          <div class="quantity-box">
+            <label for="detailQuantity">Quantity</label>
+            <input type="number" id="detailQuantity" value="1" min="1">
+          </div>
+
+          <button class="btn btn-main full-btn" onclick="addDetailProductToCart()">Add To Cart</button>
+          <button class="btn btn-outline full-btn back-shopping" onclick="goHomeProducts()">Continue Shopping</button>
+
+          <div class="cart-message" id="cartMessage">
+            Product added to cart. You can continue shopping.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="similar-products-section">
+      <h2 class="section-title">Similar <span>Products</span></h2>
+      <p class="section-subtitle">You may also like these fresh Agrolink products</p>
+      <div class="products" id="similarProducts"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Agrolink. All rights reserved.</p>
+    <p>Fresh Food. Trusted Source. Delivered Fast.</p>
+  </footer>
+
+  <button class="chat-btn" onclick="toggleChat()">💬</button>
+
+  <div class="chat-box" id="chatBox">
+    <h3>Agrolink Support</h3>
+    <div class="chat-message">Hi! Need fresh meat, milk or eggs today?</div>
+    <p>Send us your order through WhatsApp.</p>
+    <button class="small-whatsapp" onclick="openWhatsApp()">Message Agrolink</button>
+  </div>
+
+  <div class="signin-modal" id="signinModal">
+    <div class="signin-box">
+      <button class="close-signin" onclick="closeSignInModal()">×</button>
+
+      <div class="signin-logo">
+        <img src="images/agrolink-logo.png" alt="Agrolink Logo">
+      </div>
+
+      <h2>Welcome to Agrolink</h2>
+      <p>Sign in using your email or phone number</p>
+
+      <div class="signin-tabs">
+        <button class="active" id="emailTab" onclick="showEmailSignIn()">Email</button>
+        <button id="phoneTab" onclick="showPhoneSignIn()">Phone</button>
+      </div>
+
+      <div class="signin-form" id="emailSignIn">
+        <input type="email" id="signinEmail" placeholder="Enter your email">
+        <input type="password" id="signinPassword" placeholder="Enter password">
+
+        <button class="btn btn-main full-btn" onclick="signInWithEmail()">Sign In With Email</button>
+      </div>
+
+      <div class="signin-form hidden-signin" id="phoneSignIn">
+        <input type="text" id="signinPhone" placeholder="Enter phone number">
+        <input type="text" id="signinOtp" placeholder="Enter OTP">
+
+        <button class="btn btn-main full-btn" onclick="sendDemoOtp()">Send OTP</button>
+        <button class="btn btn-outline full-btn otp-btn" onclick="signInWithPhone()">Verify & Sign In</button>
+      </div>
+
+      <div class="signin-message" id="signinMessage"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
